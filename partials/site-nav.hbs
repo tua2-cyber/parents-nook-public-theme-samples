@@ -1,0 +1,181 @@
+<div class="head">
+  <nav class="container">
+    <div class="head__logo">
+      {{> logo}}
+    </div>
+    <div class="head__nav fssmall">
+      {{#if @custom.enable_search}}
+      <a href="" data-ghost-search style="padding: 0.5rem 0.25rem;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M15.707 13.293 13 10.586A6.95 6.95 0 0 0 14 7c0-3.86-3.141-7-7-7S0 3.14 0 7s3.141 7 7 7a6.937 6.937 0 0 0 3.586-1l2.707 2.707a.997.997 0 0 0 1.414 0l1-1a.999.999 0 0 0 0-1.414zM7 12a5 5 0 1 1 .001-10.001A5 5 0 0 1 7 12z" fill="var(--color-default)"/></svg>
+      </a>
+      {{/if}}
+      <div class="nav-wrapper">
+        <span class="nav-trigger">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"><g fill="var(--color-default)"><path d="M8 14h7a1 1 0 000-2H8a1 1 0 000 2zM1 4h14a1 1 0 000-2H1a1 1 0 000 2zM1 9h14a1 1 0 000-2H1a1 1 0 000 2z"/></g></svg>
+        </span>
+        {{navigation}}
+      </div>
+    </div>
+  </nav>
+</div>  
+
+<script>
+(function () {
+  var navItems = document.querySelectorAll('.nav li');
+  var prevItem;
+  var subItems = [];
+
+  function flushSubNav() {
+    if (!prevItem || subItems.length === 0) {
+      return;
+    }
+
+    var subNavHTML = '<span class="nav-trigger nav-trigger--subnav" role="button" tabindex="0" aria-expanded="false" aria-label="Toggle submenu">▼</span><ul class="nav">';
+    for (var j = 0; j < subItems.length; j++) {
+      subNavHTML += '<li class="' + subItems[j].classes + '">' + subItems[j].link.replace('-- ', '') + '</li>';
+      var originalItem = document.querySelector('.nav .' + subItems[j].classes[0]);
+      if (originalItem) {
+        originalItem.remove();
+      }
+    }
+    subNavHTML += '</ul>';
+
+    prevItem.innerHTML += subNavHTML;
+    prevItem.classList.remove('nav-current');
+    prevItem.classList.add('subnav');
+    prevItem.classList.add('nav-wrapper');
+  }
+
+  for (var i = 0; i < navItems.length; i++) {
+    var item = navItems[i];
+    if (!item.children || !item.children[0]) {
+      continue;
+    }
+
+    var label = item.children[0].textContent || '';
+    if (label.indexOf('--') === 0) {
+      subItems.push({
+        link: item.innerHTML,
+        classes: item.classList
+      });
+      continue;
+    }
+
+    flushSubNav();
+    prevItem = item;
+    subItems = [];
+  }
+  flushSubNav();
+
+  var wrappers = document.querySelectorAll('.head__nav .nav-wrapper');
+
+  function getDirectChildByClass(element, className) {
+    for (var k = 0; k < element.children.length; k++) {
+      if (element.children[k].classList && element.children[k].classList.contains(className)) {
+        return element.children[k];
+      }
+    }
+    return null;
+  }
+
+  function getDirectChildLink(element) {
+    for (var k = 0; k < element.children.length; k++) {
+      if (element.children[k].tagName === 'A') {
+        return element.children[k];
+      }
+    }
+    return null;
+  }
+
+  function setOpenState(wrapper, isOpen) {
+    var trigger = getDirectChildByClass(wrapper, 'nav-trigger');
+    if (isOpen) {
+      wrapper.classList.add('is-open');
+      if (trigger) {
+        trigger.setAttribute('aria-expanded', 'true');
+      }
+      return;
+    }
+
+    wrapper.classList.remove('is-open');
+    if (trigger) {
+      trigger.setAttribute('aria-expanded', 'false');
+    }
+  }
+
+  for (var n = 0; n < wrappers.length; n++) {
+    (function (wrapper) {
+      var trigger = getDirectChildByClass(wrapper, 'nav-trigger');
+      var menu = getDirectChildByClass(wrapper, 'nav');
+      var parentLink = getDirectChildLink(wrapper);
+      var parentLabel = parentLink ? (parentLink.textContent || '').trim().toLowerCase() : '';
+
+      if (!trigger || !menu) {
+        return;
+      }
+
+      if (parentLink && parentLabel === 'book') {
+        parentLink.setAttribute('href', '/nooks/');
+      }
+
+      if (!trigger.hasAttribute('role')) {
+        trigger.setAttribute('role', 'button');
+      }
+      if (!trigger.hasAttribute('tabindex')) {
+        trigger.setAttribute('tabindex', '0');
+      }
+      if (!trigger.hasAttribute('aria-expanded')) {
+        trigger.setAttribute('aria-expanded', 'false');
+      }
+
+      trigger.addEventListener('click', function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        setOpenState(wrapper, !wrapper.classList.contains('is-open'));
+      });
+
+      trigger.addEventListener('keydown', function (event) {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          trigger.click();
+        }
+      });
+
+      if (parentLink && wrapper.classList.contains('subnav')) {
+        parentLink.addEventListener('click', function (event) {
+          if (window.innerWidth <= 890 && !wrapper.classList.contains('is-open')) {
+            event.preventDefault();
+            setOpenState(wrapper, true);
+          }
+        });
+      }
+    })(wrappers[n]);
+  }
+
+  document.addEventListener('click', function (event) {
+    for (var m = 0; m < wrappers.length; m++) {
+      if (!wrappers[m].contains(event.target)) {
+        setOpenState(wrappers[m], false);
+      }
+    }
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key !== 'Escape') {
+      return;
+    }
+
+    for (var m = 0; m < wrappers.length; m++) {
+      setOpenState(wrappers[m], false);
+    }
+  });
+
+  window.addEventListener('resize', function () {
+    if (window.innerWidth > 890) {
+      for (var m = 0; m < wrappers.length; m++) {
+        setOpenState(wrappers[m], false);
+      }
+    }
+  });
+})();
+</script>

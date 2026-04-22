@@ -1,0 +1,513 @@
+{{!< default}}
+
+{{#page}}
+<style>
+  .pn-page {
+    --pn-text: #2c2721;
+    --pn-text-soft: #5b5147;
+    --pn-bg: #fff8ef;
+    --pn-card: #ffffff;
+    --pn-card-soft: #fff3e3;
+    --pn-line: #ccb293;
+    --pn-accent: #ad7240;
+    --pn-accent-strong: #8f5e31;
+    --pn-border: #e6d3bc;
+    --pn-shadow: 0 14px 30px rgba(59, 43, 30, 0.09);
+    --pn-radius: 1.15rem;
+    --pn-max: 1120px;
+
+    margin: 0;
+    color: var(--pn-text);
+    background: linear-gradient(180deg, #fff9f3 0%, #fff1e1 100%);
+    font-family: "Merriweather", Georgia, "Times New Roman", serif;
+    line-height: 1.6;
+  }
+
+  .pn-page * {
+    box-sizing: border-box;
+  }
+
+  .pn-page .pn-container {
+    max-width: var(--pn-max);
+    margin: 0 auto;
+    padding: clamp(0.9rem, 2vw, 1.4rem) clamp(0.9rem, 2vw, 1.3rem) 2rem;
+    display: grid;
+    gap: 1.2rem;
+  }
+
+  .pn-page .pn-section {
+    background: var(--pn-card);
+    border: 1px solid var(--pn-border);
+    border-radius: var(--pn-radius);
+    padding: clamp(1rem, 2vw, 1.45rem);
+    box-shadow: var(--pn-shadow);
+  }
+
+  .pn-page .pn-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.18fr) minmax(280px, 0.82fr);
+    gap: 1.15rem;
+    align-items: stretch;
+    background: linear-gradient(180deg, #fff9f2 0%, #fff4ea 100%);
+  }
+
+  .pn-page .pn-hero-content {
+    display: grid;
+    gap: 0.95rem;
+  }
+
+  .pn-page .pn-eyebrow {
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #7d6652;
+  }
+
+  .pn-page .pn-title {
+    margin: 0;
+    font-size: clamp(1.95rem, 4vw, 3rem);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+  }
+
+  .pn-page .pn-subtitle {
+    margin: 0;
+    max-width: 58ch;
+    color: var(--pn-text-soft);
+    font-size: clamp(1rem, 1.6vw, 1.2rem);
+  }
+
+  .pn-page .pn-body {
+    margin: 0;
+    color: var(--pn-text-soft);
+    max-width: 64ch;
+  }
+
+  .pn-page .pn-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.2rem;
+  }
+
+  .pn-page .pn-stack-actions {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.75rem;
+  }
+
+  .pn-page .pn-copy-grid {
+    align-items: start;
+    gap: 1rem 1.4rem;
+    margin-top: 0.7rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .pn-page .pn-step-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  .pn-page .pn-btn {
+    min-height: 44px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    border: 1px solid #d8be97;
+    padding: 0.8rem 1.2rem;
+    font-weight: 700;
+    font-size: 0.97rem;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+
+  .pn-page .pn-btn--primary {
+    color: #3f2f22;
+    background: #f0dfc9;
+    border-color: #d6bf96;
+  }
+
+  .pn-page .pn-btn--primary:hover,
+  .pn-page .pn-btn--primary:focus-visible {
+    color: #2e231b;
+    background: #e0c6a4;
+    border-color: #c4a97f;
+  }
+
+  .pn-page .pn-btn--secondary {
+    color: #3f2f22;
+    background: #f3e3cc;
+    border-color: #d6bf96;
+  }
+
+  .pn-page .pn-btn--secondary:hover,
+  .pn-page .pn-btn--secondary:focus-visible {
+    color: #2e231b;
+    background: #e0c6a4;
+    border-color: #c4a97f;
+  }
+
+  .pn-page .pn-hero-visual {
+    border-radius: 1rem;
+    border: 1px solid var(--pn-border);
+    background: radial-gradient(circle at 50% 15%, #fff8ee 0%, #ffefd9 72%, #ffd4a8 100%);
+    display: grid;
+    align-items: center;
+    justify-items: center;
+    padding: 0.9rem;
+  }
+
+  .pn-page .pn-graph {
+    width: min(100%, 420px);
+    height: auto;
+    overflow: visible;
+  }
+
+  .pn-page .pn-line {
+    fill: none;
+    stroke: #c3a98b;
+    stroke-width: 2;
+    stroke-dasharray: 8 10;
+    opacity: 0.52;
+    animation: pn-line 14s ease-in-out infinite;
+  }
+
+  .pn-page .pn-node {
+    fill: #ffffff;
+    stroke: #b9783a;
+    stroke-width: 2.2;
+  }
+
+  .pn-page .pn-halo {
+    fill: #f4dcc2;
+    opacity: 0.48;
+  }
+
+  .pn-page .pn-label {
+    fill: #473624;
+    font-size: 0.86rem;
+    font-weight: 700;
+    text-anchor: middle;
+    font-family: Georgia, "Times New Roman", serif;
+  }
+
+  .pn-page .pn-node-group {
+    animation: pn-float 10s ease-in-out infinite;
+    transform-origin: center;
+  }
+
+  .pn-page .pn-node-group .pn-halo {
+    animation: pn-halo 10s ease-in-out infinite;
+  }
+
+  .pn-page .pn-node-group .pn-node {
+    animation: pn-pulse 10s ease-in-out infinite;
+  }
+
+  .pn-page .pn-section h2 {
+    margin: 0 0 0.7rem 0;
+    line-height: 1.22;
+  }
+
+  .pn-page .pn-section p {
+    margin: 0;
+    color: var(--pn-text-soft);
+  }
+
+  .pn-page .pn-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.8rem;
+  }
+
+  .pn-page .pn-list li {
+    background: var(--pn-card-soft);
+    border: 1px solid var(--pn-border);
+    border-radius: 0.9rem;
+    padding: 0.95rem;
+  }
+
+  .pn-page .pn-list h3 {
+    margin: 0 0 0.45rem 0;
+    line-height: 1.24;
+  }
+
+  .pn-page .pn-list p {
+    margin: 0;
+  }
+
+  .pn-page .pn-story-meta {
+    margin: 0.25rem 0 0.35rem;
+    font-size: 0.88rem;
+    color: #6f5a47;
+  }
+
+  .pn-page .pn-story-link {
+    margin-top: 0.6rem;
+  }
+
+  .pn-page .pn-editable {
+    background: #fffaf5;
+  }
+
+  @keyframes pn-line {
+    0%, 100% { opacity: 0.42; stroke-dashoffset: 18; }
+    50% { opacity: 0.8; stroke-dashoffset: 2; }
+  }
+
+  @keyframes pn-halo {
+    0%, 100% { transform: scale(0.985); opacity: 0.34; }
+    50% { transform: scale(1.05); opacity: 0.52; }
+  }
+
+  @keyframes pn-pulse {
+    0%, 100% { fill: #fff; }
+    50% { fill: #fff7ef; }
+  }
+
+  @keyframes pn-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+
+  @media (max-width: 900px) {
+    .pn-page .pn-hero {
+      grid-template-columns: 1fr;
+    }
+    .pn-page .pn-hero-visual {
+      min-height: 280px;
+    }
+    .pn-page .pn-actions,
+    .pn-page .pn-stack-actions,
+    .pn-page .pn-hero-actions {
+      display: grid !important;
+      grid-template-columns: 1fr !important;
+      width: 100%;
+    }
+    .pn-page .pn-section {
+      padding: 1rem;
+    }
+    .pn-page .pn-hero {
+      margin-top: 0.8rem;
+    }
+    .pn-page .pn-hero {
+      padding-top: calc(env(safe-area-inset-top) + 0.35rem);
+    }
+    .pn-page .pn-grid-2,
+    .pn-page .pn-copy-grid {
+      grid-template-columns: 1fr;
+      gap: 0.9rem;
+    }
+    .pn-page .pn-step-grid {
+      grid-template-columns: 1fr;
+      gap: 0.7rem;
+    }
+    .pn-page .pn-actions .pn-btn,
+    .pn-page .pn-stack-actions .pn-btn,
+    .pn-page .pn-hero-actions .pn-btn {
+      width: 100%;
+      justify-content: flex-start;
+      text-align: left;
+    }
+  }
+</style>
+
+<article class="pn-page">
+  <div class="pn-container">
+    <header class="pn-section pn-hero">
+      <div class="pn-hero-content">
+        <p class="pn-eyebrow">Parents’ Nook</p>
+
+        <h1 class="pn-title">Trusted micro-communities for parents and young children</h1>
+        <p class="pn-subtitle">Building neighborhood-based care infrastructure, one Nook at a time.</p>
+        <p class="pn-body">
+          Small, facilitator-led spaces where children can play, explore, and connect — while parents stay nearby and regain room to work, rest, or breathe.
+        </p>
+
+        <div class="pn-actions pn-stack-actions">
+          <a href="/parents-nook-at-the-nesting-spot-from-8th-jan-2026-onwards/" class="pn-btn pn-btn--primary" style="text-align:left; white-space:normal; line-height:1.2;">
+            <span style="display:block;">Continuing Nook</span>
+            <span style="display:block; font-size:.86rem; opacity:.85;">1 spot remaining</span>
+          </a>
+          <a href="/exploring-a-musical-nook-at-suzuki-school-san-jose/" class="pn-btn pn-btn--secondary">Beginning to form</a>
+        </div>
+      </div>
+
+      <div class="pn-hero-visual" aria-hidden="true">
+        <svg class="pn-graph" viewBox="0 0 460 320" xmlns="http://www.w3.org/2000/svg">
+          <path class="pn-line" d="M96 156 C150 110, 186 108, 228 140" style="animation-delay: 0s;" />
+          <path class="pn-line" d="M96 156 C142 184, 190 198, 230 178" style="animation-delay: 1.4s;" />
+          <path class="pn-line" d="M230 178 C286 130, 330 116, 378 158" style="animation-delay: 2.8s;" />
+          <path class="pn-line" d="M378 158 C330 196, 290 248, 238 220" style="animation-delay: 4.2s;" />
+          <path class="pn-line" d="M238 220 C196 242, 154 220, 96 156" style="animation-delay: 5.6s;" />
+
+          <g class="pn-node-group" style="animation-delay: 0s;">
+            <circle class="pn-halo" cx="96" cy="156" r="46" />
+            <circle class="pn-node" cx="96" cy="156" r="30" />
+            <text class="pn-label" x="96" y="161">Parent</text>
+          </g>
+
+          <g class="pn-node-group" style="animation-delay: 1.6s;">
+            <circle class="pn-halo" cx="230" cy="178" r="44" />
+            <circle class="pn-node" cx="230" cy="178" r="28" />
+            <text class="pn-label" x="230" y="183">Child</text>
+          </g>
+
+          <g class="pn-node-group" style="animation-delay: 3.1s;">
+            <circle class="pn-halo" cx="378" cy="158" r="46" />
+            <circle class="pn-node" cx="378" cy="158" r="30" />
+            <text class="pn-label" x="378" y="163">Facilitator</text>
+          </g>
+
+          <g class="pn-node-group" style="animation-delay: 4.6s;">
+            <circle class="pn-halo" cx="330" cy="248" r="42" />
+            <circle class="pn-node" cx="330" cy="248" r="26" />
+            <text class="pn-label" x="330" y="253">Space</text>
+          </g>
+
+          <g class="pn-node-group" style="animation-delay: 6s;">
+            <circle class="pn-halo" cx="178" cy="264" r="42" />
+            <circle class="pn-node" cx="178" cy="264" r="26" />
+            <text class="pn-label" x="178" y="269">Rhythm</text>
+          </g>
+        </svg>
+      </div>
+    </header>
+
+    {{#if content}}
+      <section class="pn-section pn-editable">
+        {{{content}}}
+      </section>
+    {{/if}}
+
+      <section class="pn-section" id="join">
+      <h2>Why families come to Nooks</h2>
+      <div class="pn-grid-2 pn-copy-grid">
+        <div style="display:grid; gap:0.85rem;">
+          <p style="margin:0;">Early parenting can feel isolating and logistically hard. Families often need support that fits around real life, not one more thing to manage.</p>
+          <p style="margin:0;">Nooks are designed for families working from home, stay-at-home parents, and homeschooling families who want their child to be in a thoughtful social environment while they remain nearby. Parents can get work done, exhale, or simply move through the day with more support.</p>
+        </div>
+        <div style="border-radius:16px; padding:1rem 1.1rem; background:linear-gradient(160deg, #fff 0%, #f7efe1 100%); border:1px solid #eadfcf; position:relative; overflow:hidden;">
+          <p style="margin:0; font-size:1rem; line-height:1.55;"><strong>A Nook is a recurring, neighborhood-rooted micro-community where trust grows through rhythm, familiarity, and families showing up week after week.</strong></p>
+          <p style="margin:.5rem 0 0; font-size:.93rem; color:#5f4f40;">We are changing how care is perceived — making room for something more local, relational, and responsive to real family life.</p>
+        </div>
+      </div>
+      <div class="pn-actions" style="margin-top: 0.9rem;">
+        <a class="pn-btn pn-btn--secondary" href="/parent-onboarding-portal-2/">Explore Nook Pathways</a>
+        <a class="pn-btn pn-btn--secondary" href="/impact-stories/">Impact Stories</a>
+        <a class="pn-btn pn-btn--secondary" href="/come-experience-a-nook-45-60-minutes/">Request an observation</a>
+      </div>
+    </section>
+
+    <section class="pn-section" id="visit">
+      <h2>How it works</h2>
+      <div style="margin-top:0.9rem; padding:0.8rem; border:1px solid #eadfcf; border-radius:18px; background:linear-gradient(145deg, #fffcf4 0%, #f8f0e3 100%);">
+        <svg viewBox="0 0 860 130" role="img" aria-label="How it works" style="display:block; width:100%; height:auto; min-height:95px; margin-bottom:0.5rem;">
+          <path d="M60 65 C140 10, 220 120, 300 65 S460 10, 540 65 S700 120, 780 65" fill="none" stroke="#d8b27c" stroke-width="6" stroke-linecap="round" />
+          <circle cx="60" cy="65" r="26" fill="#fff" stroke="#b2863e" stroke-width="3"/>
+          <circle cx="300" cy="65" r="26" fill="#fff" stroke="#b2863e" stroke-width="3"/>
+          <circle cx="540" cy="65" r="26" fill="#fff" stroke="#b2863e" stroke-width="3"/>
+          <circle cx="780" cy="65" r="26" fill="#fff" stroke="#b2863e" stroke-width="3"/>
+          <text x="60" y="71" text-anchor="middle" font-family="serif" font-size="18" fill="#7a5f41" font-weight="700">1</text>
+          <text x="300" y="71" text-anchor="middle" font-family="serif" font-size="18" fill="#7a5f41" font-weight="700">2</text>
+          <text x="540" y="71" text-anchor="middle" font-family="serif" font-size="18" fill="#7a5f41" font-weight="700">3</text>
+          <text x="780" y="71" text-anchor="middle" font-family="serif" font-size="18" fill="#7a5f41" font-weight="700">4</text>
+        </svg>
+        <div class="pn-step-grid">
+          <div>
+            <h3 style="margin:0 0 .2rem;">Small group</h3>
+            <p style="margin:0;">Small, manageable group sizes designed for relationship and ease.</p>
+          </div>
+          <div>
+            <h3 style="margin:0 0 .2rem;">Facilitator-led play</h3>
+            <p style="margin:0;">Structured play with calm adult presence.</p>
+          </div>
+          <div>
+            <h3 style="margin:0 0 .2rem;">Parent remains nearby</h3>
+            <p style="margin:0;">Stay close while reclaiming a practical breathing window.</p>
+          </div>
+          <div>
+            <h3 style="margin:0 0 .2rem;">Weekly rhythm</h3>
+            <p style="margin:0;">Recurring sessions create safety through repetition.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+<section class="pn-section" id="community-stories">
+      <h2>Community Stories</h2>
+      <p>Why Neighborhood Businesses Partner With Us?</p>
+      {{#get "posts" filter="tag:testimonial" limit="3"}}
+        {{#if posts}}
+          <ul class="pn-list">
+            {{#foreach posts}}
+              <li>
+                <h3>{{title}}</h3>
+                {{#if primary_tag}}
+                  <p class="pn-story-meta">{{primary_tag.name}} · {{date published_at format="MMM D, YYYY"}}</p>
+                {{/if}}
+                <p>{{excerpt words="24"}}</p>
+                <p class="pn-story-link">
+                  <a class="pn-inline-link" href="{{url}}">Read the story</a>
+                </p>
+              </li>
+            {{/foreach}}
+          </ul>
+        {{else}}
+          <p>Community stories are coming soon.</p>
+        {{/if}}
+      {{/get}}
+    </section>
+
+    <section class="pn-section" id="lab-content">
+      <h2>Lab</h2>
+      <p>Short-form ideas and experiments from the Parents' Nook Lab.</p>
+      {{#get "posts" filter="tag:[lab,labs]" limit="3"}}
+        {{#if posts}}
+          <ul class="pn-list">
+            {{#foreach posts}}
+              <li>
+                <h3>{{title}}</h3>
+                <p class="pn-story-meta">{{date published_at format="MMM D, YYYY"}}</p>
+                <p>{{excerpt words="24"}}</p>
+                <p class="pn-story-link">
+                  <a class="pn-inline-link" href="{{url}}">Read lab note</a>
+                </p>
+              </li>
+            {{/foreach}}
+          </ul>
+        {{else}}
+          <p>No lab posts are currently published.</p>
+        {{/if}}
+      {{/get}}
+      <div class="pn-hero-actions" style="margin-top: 0.9rem;">
+        <a class="pn-btn pn-btn--secondary" href="/lab/">Visit the Lab</a>
+      </div>
+    </section>
+  </div>
+</article>
+{{/page}}
+
+{{#contentFor "scripts"}}
+<script>
+  (function () {
+    if (window.innerWidth > 900 || window.location.hash) {
+      return;
+    }
+
+    if (window.history && window.history.scrollRestoration) {
+      window.history.scrollRestoration = "manual";
+    }
+
+    window.addEventListener("load", function () {
+      window.scrollTo(0, 0);
+    }, { once: true });
+  })();
+</script>
+{{/contentFor}}

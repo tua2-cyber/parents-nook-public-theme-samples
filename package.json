@@ -1,0 +1,132 @@
+{
+    "name": "parents-nook",
+    "description": "Parents' Nook custom Ghost theme (adapted from Ali Abdaal).",
+    "demo": "https://ali-abdaal-demo.superthemes.co",
+    "version": "1.4.0",
+    "engines": {
+        "ghost": ">=5.3.0"
+    },
+    "author": {
+        "name": "Parents' Nook",
+        "email": "play@parents-nook.com"
+    },
+    "keywords": [
+        "ghost",
+        "theme",
+        "newsletters",
+        "members",
+        "ghost-theme"
+    ],
+    "config": {
+        "posts_per_page": 20,
+        "custom": {
+            "background_color": {
+                "type": "color",
+                "default": "#F8FAFC"
+            },
+            "enable_search": {
+                "type": "boolean",
+                "default": true
+            },
+            "show_subscribe_form": {
+                "type": "boolean",
+                "default": true,
+                "group": "homepage"
+            },
+            "youtube_id": {
+                "type": "text",
+                "group": "homepage"
+            },
+            "callout": {
+                "type": "text",
+                "group": "homepage",
+                "default": "Learn more about why and how?"
+            },
+            "background_slant_height": {
+                "type": "text",
+                "default": "50",
+                "group": "homepage"
+            },
+            "post_image_size": {
+                "type": "select",
+                "options": [
+                    "Small",
+                    "Large"
+                ],
+                "default": "Small",
+                "group": "post"
+            },
+            "show_author": {
+                "type": "boolean",
+                "default": false,
+                "group": "post"
+            },
+            "show_footer_subscribe_form": {
+                "type": "boolean",
+                "default": true
+            },
+            "footer_subscribe_form_copy": {
+                "type": "text",
+                "default": "Join a growing community of parents, educators, and neighbors reimagining care. Each month, we share stories from Nooks, reflections on play and trust, and small experiments shaping the future of family life."
+            },
+            "members_url": {
+                "type": "text",
+                "default": "/members/"
+            },
+            "founding_family_stripe_url": {
+                "type": "text",
+                "group": "homepage"
+            },
+            "founding_family_calendar_date": {
+                "type": "text",
+                "group": "homepage"
+            },
+            "founding_family_start_date_1": {
+                "type": "text",
+                "group": "homepage"
+            },
+            "founding_family_start_date_2": {
+                "type": "text",
+                "group": "homepage"
+            },
+            "founding_family_start_date_3": {
+                "type": "text",
+                "group": "homepage"
+            },
+            "cove_id": {
+                "type": "text"
+            },
+            "open_external_links_in_new_tabs": {
+                "type": "boolean",
+                "default": true
+            },
+            "podcast_page_youtube_id": {
+                "type": "text"
+            }
+
+        },
+        "image_sizes": {
+            "xxs": {
+                "width": 30
+            },
+            "xs": {
+                "width": 100
+            },
+            "s": {
+                "width": 300
+            },
+            "m": {
+                "width": 600
+            },
+            "l": {
+                "width": 1000
+            },
+            "xl": {
+                "width": 2000
+            }
+        },
+        "card_assets": {
+            "exclude": ["bookmark", "gallery"]
+        }
+    }
+}

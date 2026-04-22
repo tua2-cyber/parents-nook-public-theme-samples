@@ -1,0 +1,52 @@
+routes:
+  /:
+    template: home
+    data: page.home
+  /parents-nook-home/:
+    template: page-parents-nook-home
+    data: page.parents-nook-home
+  /founding-family/:
+    template: page-founding-family
+    data: page.founding-family
+  /play-facilitators-3/:
+    template: page-play-facilitators-3
+  /nook-credit-referral/:
+    template: nook-credit-referral
+  /signup/:
+    template: members-signup # Free sign up page
+  /signin/:
+    template: members-signin # Member sign in
+  /account/:
+    template: members-account # Member account
+  /search/:
+    template: search
+  /stories:
+    template: custom-stories
+  /stories/:
+    template: custom-stories
+  /stories/{slug}/:
+    template: post
+  /review-by-space-partners:
+    template: custom-stories
+  /review-by-space-partners/:
+    template: custom-stories
+  /impact-stories/:
+    template: custom-impact-stories
+  
+collections:
+  /lab/:
+    permalink: /lab/{slug}/
+    template: lab
+    filter: tag:[lab,labs]
+  /:
+    permalink: /{slug}/
+    filter: tag:-[podcast,book,testimonial,lab,labs]
+  /nooks/:
+    permalink: /nooks/{slug}/
+    template: nooks
+    filter: primary_tag:nooks
+
+
+taxonomies:
+  tag: /tag/{slug}/
+  author: /author/{slug}/

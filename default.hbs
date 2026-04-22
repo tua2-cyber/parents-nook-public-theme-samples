@@ -1,0 +1,387 @@
+<!-- Parents' Nook theme (adapted from Ali Abdaal by Super Themes Co.) -->
+
+<!DOCTYPE html>
+<html lang="{{@site.locale}}">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="HandheldFriendly" content="True" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>
+  {{#is "account"}}
+  Account &middot; 
+  {{else is "signin"}}
+  Sign in &middot; 
+  {{else is "signup"}}
+  Sign up &middot; 
+  {{else is "home"}}
+  {{else}}
+  {{meta_title}} &middot;
+  {{/is}} {{@site.title}}
+  </title>
+
+  <link rel="stylesheet" href="{{asset 'css/styles.css'}}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tocbot/4.10.0/tocbot.css" />
+  
+  <script src="{{asset 'js/lite-yt-embed.js'}}"></script>
+  <link rel="stylesheet" href="{{asset 'css/lite-yt-embed.css'}}" />
+
+  <style>
+    :root {
+      --color-light-bg: {{@custom.background_color}};
+      --home-slant-height: {{@custom.background_slant_height}}rem;
+    }
+  </style>
+
+  {{{block "head_scripts"}}}
+  
+  {{ghost_head}}
+
+</head>
+
+
+
+  <body class="{{body_class}}">
+
+  {{> site-nav}}
+
+  <div id="review-by-space-partners-template" style="display:none">
+    {{> review-by-space-partners-section}}
+  </div>
+
+  <div class="theme-config-probe" style="display:none" aria-hidden="true">
+    {{#if @custom.show_subscribe_form}}
+      <span data-theme-setting="show_subscribe_form">1</span>
+    {{/if}}
+    {{#if @custom.youtube_id}}
+      <span data-theme-setting="youtube_id">{{@custom.youtube_id}}</span>
+    {{/if}}
+    {{#if @custom.callout}}
+      <span data-theme-setting="callout">{{@custom.callout}}</span>
+    {{/if}}
+  </div>
+
+  {{{body}}}
+
+  <div class="credit-banner">
+    <div class="container credit-banner__inner">
+      <div class="credit-banner__text">Want to thank or refer a family? Explore our referral &amp; thank-you credits.</div>
+      <a class="credit-banner__link" href="/nook-credit-referral/">Referral &amp; Thank-You Credits &rarr;</a>
+    </div>
+  </div>
+
+  {{> footer}}
+
+  {{{block "scripts"}}}
+
+  <script>
+    (function () {
+      var path = (location.pathname || "").replace(/\/+$/, "/");
+      var isStoriesOrReviewPath =
+        path === "/stories/" ||
+        path === "/stories" ||
+        path === "/review-by-space-partners/" ||
+        path === "/review-by-space-partners";
+
+      if (!isStoriesOrReviewPath) {
+        return;
+      }
+
+      if (document.getElementById("review-by-space-partners")) {
+        return;
+      }
+
+      var template = document.getElementById("review-by-space-partners-template");
+      if (!template) {
+        return;
+      }
+
+      var main = document.querySelector("main.main-content");
+      if (!main) {
+        return;
+      }
+
+      var sectionHTML = template.innerHTML && template.innerHTML.trim();
+      if (!sectionHTML) {
+        return;
+      }
+
+      main.insertAdjacentHTML("afterbegin", sectionHTML);
+    })();
+  </script>
+
+  {{#if @custom.cove_id}}
+  <script src="https://cdn.cove.chat/comments.js" data-cove-id="{{@custom.cove_id}}" async></script>
+  {{/if}}
+  
+  {{#if @custom.open_external_links_in_new_tabs}}
+  <script>
+    function externalLinks() {
+      for (var c = document.getElementsByTagName("a"), a = 0; a < c.length; a++) {
+        var b = c[a];
+        b.getAttribute("href") && b.hostname !== location.hostname && (b.target = "_blank")  
+      }
+    };
+    externalLinks();
+
+    (function linkTanayaProfile() {
+      if (location.pathname.replace(/\/+$/, "/") !== "/meet-the-people-behind-parents-nook/") {
+        return;
+      }
+
+      function applyTanayaLink() {
+        var root = document.querySelector(".post-content") || document;
+        var candidates = root.querySelectorAll("h1, h2, h3, h4, p, strong");
+
+        for (var i = 0; i < candidates.length; i += 1) {
+          var el = candidates[i];
+          var text = (el.textContent || "").replace(/\u00a0/g, " ").trim();
+          var normalized = text.replace(/[.\s]+/g, "").toLowerCase();
+
+          if (normalized !== "tanayavs" || el.querySelector("a")) {
+            continue;
+          }
+
+          var link = document.createElement("a");
+          link.href = "/author/tanaya/";
+          link.textContent = text;
+          link.style.color = "inherit";
+          link.style.textDecoration = "none";
+          link.style.cursor = "pointer";
+
+          el.textContent = "";
+          el.appendChild(link);
+          return;
+        }
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", applyTanayaLink, { once: true });
+      } else {
+        applyTanayaLink();
+      }
+
+      setTimeout(applyTanayaLink, 400);
+    })();
+  </script>
+  {{/if}}
+
+  <style>
+    .parent-onboarding-wide .container--narrow {
+      max-width: 1100px;
+    }
+
+    .parent-onboarding-wide .post-content {
+      max-width: 100%;
+    }
+
+    .onboarding-link-cards {
+      margin-top: 1.25rem;
+      --pn-accent: #b77a2e;
+      --pn-accent-strong: #9f6722;
+      --pn-accent-soft: #f3e6d2;
+      --pn-text: #2e2a24;
+    }
+
+    .onboarding-link-cards > h2 {
+      margin-bottom: 1.25rem;
+      color: var(--pn-text);
+      letter-spacing: 0.01em;
+    }
+
+    .onboarding-link-cards .pathways-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.1rem;
+    }
+
+    .onboarding-link-cards .content-cta {
+      position: relative;
+      border: 1px solid rgba(20, 42, 56, 0.1);
+      border-radius: 18px;
+      padding: 1.3rem 1.35rem 1.4rem;
+      background: linear-gradient(160deg, #ffffff 0%, #fcf8f1 100%);
+      box-shadow: 0 14px 30px -28px rgba(12, 22, 31, 0.55);
+    }
+
+    .onboarding-link-cards .content-cta::before {
+      content: "";
+      display: block;
+      width: 44px;
+      height: 3px;
+      margin-bottom: 0.85rem;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--pn-accent) 0%, #d7b281 100%);
+    }
+
+    .onboarding-link-cards .content-cta h3 {
+      margin-top: 0;
+      margin-bottom: 0.55rem;
+      font-size: clamp(1.2rem, 1vw + 1rem, 1.5rem);
+      line-height: 1.3;
+      color: var(--pn-text);
+    }
+
+    .onboarding-link-cards .content-cta p {
+      margin: 0 0 1rem;
+      max-width: 62ch;
+      color: #4a443b;
+      line-height: 1.6;
+    }
+
+    .onboarding-link-cards .content-cta .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.66rem 1.02rem;
+      border-radius: 999px;
+      border: 1px solid var(--pn-accent-strong);
+      background: linear-gradient(180deg, #ca8c3e 0%, var(--pn-accent) 100%);
+      color: #fff;
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: normal;
+      text-align: center;
+      box-shadow: 0 8px 16px -12px rgba(132, 78, 20, 0.85);
+    }
+
+    .onboarding-link-cards .content-cta .button:hover {
+      background: linear-gradient(180deg, var(--pn-accent) 0%, var(--pn-accent-strong) 100%);
+      border-color: #8b571b;
+      color: #fff;
+    }
+
+    .onboarding-link-cards .content-cta .button:focus-visible {
+      outline: 2px solid #8b571b;
+      outline-offset: 2px;
+    }
+
+    @media (min-width: 760px) {
+      .onboarding-link-cards .pathways-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.1rem;
+      }
+    }
+  </style>
+
+  <script>
+    (function replaceParentOnboardingScheduleLink() {
+      var path = location.pathname.replace(/\/+$/, "/");
+      if (path !== "/parent-onboarding-portal-2/") {
+        return;
+      }
+      document.body.classList.add("parent-onboarding-wide");
+
+      function buildCardsSection() {
+        var section = document.createElement("section");
+        section.className = "mb4 onboarding-link-cards";
+        section.innerHTML =
+          '<h2 class="font-heading fs28 mb1">Nook pathways</h2>' +
+          '<div class="pathways-grid">' +
+            '<div class="content-cta">' +
+              '<h3 class="font-heading fs24 mb1">Explore a New Location</h3>' +
+              '<p class="fs18 mb2">Musical Nook at Suzuki Music School, San Jose.</p>' +
+              '<a class="button" href="https://parents-nook.ghost.io/exploring-a-musical-nook-at-suzuki-school-san-jose/" target="_blank" rel="noopener">Explore the Suzuki Nook</a>' +
+            '</div>' +
+            '<div class="content-cta">' +
+              '<h3 class="font-heading fs24 mb1">The Nesting Spot Nook</h3>' +
+              '<p class="fs18 mb2">Explore upcoming sessions at The Nesting Spot.</p>' +
+              '<a class="button" href="https://parents-nook.ghost.io/parents-nook-at-the-nesting-spot-from-8th-jan-2026-onwards/" target="_blank" rel="noopener">Learn About The Nesting Spot Nook</a>' +
+            '</div>' +
+            '<div class="content-cta">' +
+              '<h3 class="font-heading fs24 mb1">Founding Member</h3>' +
+              '<p class="fs18 mb2">Support the rhythm as a Founding Family.</p>' +
+              '<a class="button" href="https://parents-nook.ghost.io/founding-family/" target="_blank" rel="noopener">Learn About Founding Member</a>' +
+            '</div>' +
+            '<div class="content-cta">' +
+              '<h3 class="font-heading fs24 mb1">Book an Observation Spot</h3>' +
+              '<p class="fs18 mb2">Start with a gentle 45-60 minute observation visit.</p>' +
+              '<a class="button" href="https://parents-nook.ghost.io/come-experience-a-nook-45-60-minutes/" target="_blank" rel="noopener">Book an Observation Spot</a>' +
+            '</div>' +
+          '</div>';
+        return section;
+      }
+
+      function isScheduleHref(anchor) {
+        var href = ((anchor && anchor.getAttribute("href")) || "").toLowerCase();
+        return href.indexOf("/schedule") !== -1 || href.indexOf("parents-nook.ghost.io/schedule") !== -1;
+      }
+
+      function collectScheduleAnchors(scope) {
+        var anchors = scope.querySelectorAll("a[href]");
+        var matches = [];
+        for (var i = 0; i < anchors.length; i++) {
+          if (isScheduleHref(anchors[i])) {
+            matches.push(anchors[i]);
+          }
+        }
+        return matches;
+      }
+
+      function findScheduleTargets(root) {
+        var links = collectScheduleAnchors(root);
+        var targets = [];
+        for (var i = 0; i < links.length; i++) {
+          var target = links[i].closest(".kg-button-card, p, li") || links[i];
+          if (targets.indexOf(target) === -1) {
+            targets.push(target);
+          }
+        }
+        return targets;
+      }
+
+      function applyReplacement() {
+        var scheduleLinks = collectScheduleAnchors(document);
+        if (scheduleLinks.length === 0) {
+          return;
+        }
+
+        var root = document.querySelector(".post-content");
+        if (root) {
+          var targets = findScheduleTargets(root);
+          if (targets.length > 0) {
+            if (!root.querySelector(".onboarding-link-cards") && targets[0].parentNode) {
+              var cards = buildCardsSection();
+              targets[0].parentNode.insertBefore(cards, targets[0]);
+            }
+
+            for (var i = 0; i < targets.length; i++) {
+              if (targets[i] && targets[i].parentNode) {
+                targets[i].remove();
+              }
+            }
+          }
+        }
+
+        var remaining = collectScheduleAnchors(document);
+        for (var j = 0; j < remaining.length; j++) {
+          var link = remaining[j];
+          if (!link || !link.parentNode) {
+            continue;
+          }
+
+          var container = link.closest(".nav li, .kg-button-card, p, li");
+          if (container && container.querySelectorAll("a").length === 1 && container.parentNode) {
+            container.remove();
+          } else {
+            link.remove();
+          }
+        }
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", applyReplacement, { once: true });
+      } else {
+        applyReplacement();
+      }
+
+      setTimeout(applyReplacement, 500);
+    })();
+  </script>
+
+  {{ghost_foot}}
+
+</body>
+</html>

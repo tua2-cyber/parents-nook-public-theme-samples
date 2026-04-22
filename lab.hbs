@@ -1,0 +1,62 @@
+{{!< default}}
+
+<main class="lab-wrapper" style="max-width: 800px; margin: 0 auto; padding: 2rem 1.5rem 4rem;">
+  {{!-- HERO SECTION --}}
+  <section class="lab-hero" style="text-align: left; margin-bottom: 2.5rem;">
+    {{!-- Optional hero image from /assets/images/labhero.jpg --}}
+    <figure style="margin: 0 0 1.5rem 0;">
+      <img src="{{asset "images/labhero.jpg"}}" alt="Lab – reflections on AI, malleable nodes, and human-centered federated learning" style="width:100%; height:auto; border-radius: 12px;">
+    </figure>
+
+    <h1 style="font-size: 2.25rem; line-height: 1.2; margin-bottom: 0.75rem;">
+      Lab
+    </h1>
+
+    <p style="font-size: 1rem; line-height: 1.6; color: #444; max-width: 38rem;">
+      A quieter corner inside Parents’ Nook for reflections on AI, malleable nodes, and human-centered federated learning.
+    </p>
+  </section>
+
+  {{!-- POSTS LIST --}}
+  {{#if posts}}
+
+    <section class="lab-post-list" style="border-top: 1px solid #eee; padding-top: 1.5rem;">
+      {{#foreach posts}}
+        <article class="lab-post" style="margin-bottom: 1.75rem;">
+          <h2 style="font-size: 1.4rem; margin: 0 0 0.25rem 0;">
+            <a href="{{url}}" style="text-decoration: none;">
+              {{title}}
+            </a>
+          </h2>
+
+          <div class="lab-meta" style="font-size: 0.85rem; color: #777; margin-bottom: 0.35rem;">
+            {{#if primary_tag}}
+              <span>{{primary_tag.name}}</span> ·
+            {{/if}}
+            <time datetime="{{date format="YYYY-MM-DD"}}">
+              {{date format="MMM D, YYYY"}}
+            </time>
+          </div>
+
+          <p style="font-size: 0.98rem; line-height: 1.6; color: #444; margin: 0;">
+            {{excerpt words="26"}}
+          </p>
+        </article>
+      {{/foreach}}
+    </section>
+
+  {{!-- EMPTY STATE --}}
+  {{else}}
+
+    <section class="lab-empty" style="margin-top: 2rem;">
+      <h2 style="font-size: 1.1rem; margin-bottom: 0.5rem;">
+        Nothing in the Lab yet
+      </h2>
+      <p style="font-size: 0.98rem; line-height: 1.6; color: #444; max-width: 34rem;">
+        Once I start tagging posts with <strong>Lab</strong>, they’ll appear here as working notes on AI, malleable nodes, and human-centered federated learning.
+      </p>
+    </section>
+
+  {{/if}}
+
+</main>
